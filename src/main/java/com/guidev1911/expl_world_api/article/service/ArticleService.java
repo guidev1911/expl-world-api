@@ -1,9 +1,12 @@
+
 package com.guidev1911.expl_world_api.article.service;
 
 import com.guidev1911.expl_world_api.article.dto.request.CreateArticleRequest;
 import com.guidev1911.expl_world_api.article.dto.request.UpdateArticleRequest;
+import com.guidev1911.expl_world_api.article.dto.response.ArticleImageResponse;
 import com.guidev1911.expl_world_api.article.dto.response.ArticleResponse;
 import com.guidev1911.expl_world_api.article.entity.Article;
+import com.guidev1911.expl_world_api.article.repository.ArticleImageRepository;
 import com.guidev1911.expl_world_api.article.repository.ArticleRepository;
 import com.guidev1911.expl_world_api.exception.BusinessException;
 import com.guidev1911.expl_world_api.exception.ResourceNotFoundException;
@@ -22,6 +25,7 @@ import java.util.List;
 public class ArticleService {
 
     private final ArticleRepository articleRepository;
+    private final ArticleImageRepository articleImageRepository;
     private final TopicRepository topicRepository;
 
     @Transactional
@@ -154,6 +158,17 @@ public class ArticleService {
 
     private ArticleResponse toResponse(Article article) {
 
+        List<ArticleImageResponse> images = articleImageRepository
+                .findAllByArticleIdOrderByDisplayOrderAsc(article.getId())
+                .stream()
+                .map(image -> new ArticleImageResponse(
+                        image.getId(),
+                        image.getImageUrl(),
+                        image.getAltText(),
+                        image.getDisplayOrder()
+                ))
+                .toList();
+
         return new ArticleResponse(
                 article.getId(),
                 article.getTitle(),
@@ -161,6 +176,7 @@ public class ArticleService {
                 article.getShortDescription(),
                 article.getDescription(),
                 article.getImageUrl(),
+                images,
                 article.getPublished(),
                 article.getTopic().getId(),
                 article.getTopic().getName(),
