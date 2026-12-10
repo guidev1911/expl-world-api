@@ -15,6 +15,8 @@ import com.guidev1911.expl_world_api.auth.repository.UserRepository;
 import com.guidev1911.expl_world_api.auth.security.JwtService;
 import org.springframework.security.test.context.support.WithMockUser;
 import java.time.LocalDateTime;
+import java.util.List;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -47,13 +49,13 @@ class ArticleControllerTest {
                 "Learn about the great white shark.",
                 "Complete article description.",
                 null,
+                List.of(),
                 true,
                 1L,
                 "Sharks",
                 LocalDateTime.now(),
                 LocalDateTime.now()
         );
-
         when(articleService.create(any()))
                 .thenReturn(response);
 
