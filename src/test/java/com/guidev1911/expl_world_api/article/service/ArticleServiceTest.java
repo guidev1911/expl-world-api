@@ -3,6 +3,7 @@ package com.guidev1911.expl_world_api.article.service;
 import com.guidev1911.expl_world_api.article.dto.request.CreateArticleRequest;
 import com.guidev1911.expl_world_api.article.dto.response.ArticleResponse;
 import com.guidev1911.expl_world_api.article.entity.Article;
+import com.guidev1911.expl_world_api.article.repository.ArticleImageRepository;
 import com.guidev1911.expl_world_api.article.repository.ArticleRepository;
 import com.guidev1911.expl_world_api.exception.BusinessException;
 import com.guidev1911.expl_world_api.topic.entity.Topic;
@@ -13,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,6 +28,9 @@ class ArticleServiceTest {
 
     @Mock
     private TopicRepository topicRepository;
+
+    @Mock
+    private ArticleImageRepository articleImageRepository;
 
     @InjectMocks
     private ArticleService articleService;
@@ -70,6 +75,9 @@ class ArticleServiceTest {
 
         when(articleRepository.save(any(Article.class)))
                 .thenReturn(article);
+
+        when(articleImageRepository.findAllByArticleIdOrderByDisplayOrderAsc(1L))
+                .thenReturn(List.of());
 
         ArticleResponse response = articleService.create(request);
 
